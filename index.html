@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نارگهر — مدیریت ساده محصولات | مالک: محمدرضا وفادوست</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root{
+      --bg:#0b0f16;
+      --ink:#e5e7eb;
+      --muted:#94a3b8;
+      --accent:#f59e0b;
+      --accent-2:#fbbf24;
+      --emerald:#10b981;
+      --emerald-2:#34d399;
+      --glass: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.10);
+      --ring: rgba(245, 158, 11, .35);
+    }
+    html,body{ background: var(--bg); color: var(--ink); }
+    body{
+      background:
+        radial-gradient(900px 500px at 15% -20%, rgba(245,158,11,.12), transparent 60%),
+        radial-gradient(1000px 600px at 100% 20%, rgba(16,185,129,.12), transparent 55%),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%2310b981"/><stop offset="1" stop-color="%23f59e0b"/></linearGradient></defs><rect width="260" height="260" fill="%230b0f16"/><g opacity="0.18" stroke="url(%23g)" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M130 8c-14 26-30 38-50 50-20 12-44 28-48 52 14 2 28-4 42-10s28-12 42-9c10 3 18 12 24 22 7-12 14-24 24-30 18-9 42-7 58 0s30 10 44 7c-6-22-26-36-46-50-22-16-42-32-52-40z"/><path d="M14 190c18-11 32-15 50-10 23 6 44 28 68 28 28 0 50-26 74-36 10-4 20-3 30 0"/><path d="M0 92c16 6 36 8 52 6 24-3 48-14 72-18 20-3 40-1 60 6 16 6 32 14 48 18"/></g></svg>');
+      background-size: cover, cover, 260px 260px;
+      background-attachment: fixed, fixed, fixed;
+    }
+    .glass { background: linear-gradient(180deg, var(--glass), rgba(255,255,255,.03)); border: 1px solid var(--border); backdrop-filter: blur(10px); }
+    .ring-focus:focus-visible{ outline: none; box-shadow: 0 0 0 4px var(--ring); }
+    .chip { border:1px solid var(--border); background: rgba(255,255,255,.05); }
+    .grad-btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #111827; }
+    .grad-btn:hover{ filter: brightness(.95); }
+    .title-grad{ background: linear-gradient(90deg, var(--accent-2), var(--emerald-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .brand-mark{ letter-spacing: .04em; font-weight: 900; background: linear-gradient(135deg, var(--emerald-2), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(251,191,36,.18)); }
+    .shadow-soft{ box-shadow: 0 12px 38px rgba(0,0,0,.35); }
+    .badge-rare{ background: linear-gradient(135deg, #a78bfa, #6366f1); color:#fff; }
+    .badge-instock{ background: linear-gradient(135deg, #22c55e, #16a34a); color:#fff; }
+    .badge-out{ background: linear-gradient(135deg, #ef4444, #dc2626); color:#fff; }
+    .card{ position:relative; overflow:hidden; border-radius:1.25rem; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .card::after{ content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(120deg, transparent, rgba(251,191,36,.10), transparent 60%); opacity:0; transition: opacity .4s; }
+    .card:hover{ transform: translateY(-4px); }
+    .card:hover::after{ opacity:1; }
+    .card-img{ transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .card:hover .card-img{ transform: scale(1.05) rotate(-.6deg); }
+    .splash{ position: fixed; inset:0; display:grid; place-items:center; z-index:80; background: radial-gradient(800px 500px at 50% 0%, rgba(251,191,36,.10), transparent 60%), radial-gradient(900px 600px at 0% 100%, rgba(16,185,129,.10), transparent 60%), var(--bg); transition: opacity .6s ease, visibility .6s ease; }
+    .splash.hide{ opacity:0; visibility:hidden; }
+    .signature{ font-size: clamp(24px, 5vw, 46px); font-weight: 900; letter-spacing: .06em; background: linear-gradient(135deg, var(--accent-2), var(--emerald-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-amber-200/20 selection:text-amber-900">
+
+  <!-- اسپلش -->
+  <div id="splash" class="splash">
+    <div class="text-center">
+      <div class="signature">نارگهر</div>
+      <div class="mt-2 chip inline-block">گالری اختصاصی عقیق و شجر</div>
+    </div>
+  </div>
+
+  <!-- هدر -->
+  <header class="sticky top-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl grid place-items-center shadow-soft" style="background: radial-gradient(100% 100% at 30% 20%, rgba(251,191,36,.25), rgba(16,185,129,.20)); border:1px solid rgba(255,255,255,.10); ">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+              <path d="M12 2l4.5 3.5-1 5.5L12 14l-3.5-3L7.5 5.5 12 2Z" fill="#FDE68A" opacity=".9"/>
+              <path d="M3 12l4 8h10l4-8-6-4h-6l-6 4Z" fill="#34D399" opacity=".55"/>
+              <path d="M7 20l5-6 5 6H7Z" fill="#16A34A" opacity=".85"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-mark text-lg">نارگهر</div>
+            <div class="text-[11px] text-slate-300/80">گالری اختصاصی • عقیق | شجر</div>
+          </div>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-xl items-center gap-2">
+          <div class="relative flex-1">
+            <input id="searchInput" type="search" placeholder="جستجو در نارگهر..."
+                   class="w-full ring-focus chip rounded-xl py-2.5 pl-10 pr-4 text-sm placeholder:text-slate-400 bg-white/5 text-slate-100">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2">🔎</span>
+          </div>
+          <button id="clearSearch" class="chip px-3 py-2 rounded-xl text-sm hover:bg-white/10 ring-focus">پاک‌سازی</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="openGuide" class="chip px-3 py-2 rounded-xl text-sm hover:bg-white/10 ring-focus">راهنمای انتخاب</button>
+          <button id="cartBtn" class="relative grad-btn px-4 py-2 rounded-xl font-semibold ring-focus shadow-soft">
+            سبد خرید
+            <span id="cartCount" class="absolute -top-2 -right-2 text-xs bg-rose-500 text-white rounded-full px-1.5 py-0.5 shadow">0</span>
+          </button>
+          <!-- دکمه ورود به مدیریت -->
+          <button id="adminLoginBtn" class="chip px-3 py-2 rounded-xl text-sm hover:bg-white/10 ring-focus">
+            ورود به مدیریت
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ویترین -->
+  <section class="hero-wrap">
+    <div class="max-w-7xl mx-auto px-4 pt-10 pb-6 md:pt-14 md:pb-12">
+      <div class="glass rounded-3xl p-6 md:p-8 shadow-soft">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="relative w-full md:w-1/2">
+            <div class="aspect-square rounded-3xl overflow-hidden"
+                 style="background: radial-gradient(120% 90% at 80% 10%, rgba(251,191,36,.18), transparent 50%), radial-gradient(90% 80% at 20% 80%, rgba(16,185,129,.18), transparent 60%), rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.10);">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <defs><linearGradient id="h1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+                <g transform="translate(100,100)"><path d="M-65 -35 L0 -80 L60 -30 L65 25 L20 80 L-58 40 Z" fill="url(#h1)" opacity=".95"/><circle cx="18" cy="-12" r="7" fill="#FDE68A" /></g>
+              </svg>
+            </div>
+            <div class="chip absolute -bottom-3 left-4">منتخب ویژه هفته</div>
+          </div>
+          <div class="w-full md:w-1/2 space-y-5">
+            <h1 class="text-3xl md:text-4xl font-black leading-tight">
+              ثبت محصول با یک فرم <span class="title-grad">خیلی ساده</span>
+            </h1>
+            <p class="text-slate-300 leading-7">
+              مالک: محمدرضا وفادوست • مسئول فروش: مریم ناگهانی
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#catalog" class="grad-btn rounded-xl px-5 py-3 font-semibold shadow-soft ring-focus">مشاهده محصولات</a>
+              <a href="#adminPanel" class="chip rounded-xl px-5 py-3 hover:bg-white/10 ring-focus">ثبت محصول جدید</a>
+            </div>
+            <div class="flex items-center gap-3 pt-1 text-sm text-slate-300">
+              <span class="badge-instock px-2.5 py-1 rounded-full">ضمانت اصالت</span>
+              <span class="badge-rare px-2.5 py-1 rounded-full">گزینش کلکسیونی</span>
+              <span class="chip px-2.5 py-1 rounded-full">ارسال اکسپرس</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- فیلتر سریع -->
+        <div class="mt-8 flex items-center gap-2 overflow-x-auto pb-1">
+          <button data-filter="type:عقیق" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">عقیق</button>
+          <button data-filter="type:شجر" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">شجر</button>
+          <button data-filter="type:سلیمانی" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">سلیمانی</button>
+          <button data-filter="type:لاجورد" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">لاجورد</button>
+          <button data-filter="type:یشم" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">یشم</button>
+          <button data-filter="type:فیروزه" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">فیروزه</button>
+          <button data-filter="type:کلکسیونی" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">کلکسیونی</button>
+          <button data-filter="rare:true" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">کمیاب</button>
+          <button data-filter="instock:true" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">موجود</button>
+          <button id="resetQuick" class="chip px-3 py-1.5 rounded-full text-sm hover:bg-white/10">ریست</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ابزار کاتالوگ -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 pb-6">
+    <div class="glass rounded-3xl p-4 md:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-300">مرتب‌سازی:</label>
+          <select id="sortSelect" class="chip ring-focus rounded-xl px-3 py-2 text-sm bg-white/5">
+            <option value="popular">پرفروش‌ترین</option>
+            <option value="new">جدیدترین</option>
+            <option value="priceAsc">ارزان‌ترین</option>
+            <option value="priceDesc">گران‌ترین</option>
+            <option value="weightAsc">سبک‌ترین</option>
+            <option value="weightDesc">سنگین‌ترین</option>
+          </select>
+        </div>
+        <div class="flex-1 grid sm:grid-cols-3 gap-3">
+          <div class="chip rounded-xl px-3 py-2 flex items-center gap-2">
+            <span class="text-sm text-slate-300">حداقل</span>
+            <input id="minPrice" type="number" class="bg-transparent flex-1 outline-none text-sm" placeholder="مثلاً 500,000">
+            <span class="text-xs text-slate-400">تومان</span>
+          </div>
+          <div class="chip rounded-xl px-3 py-2 flex items-center gap-2">
+            <span class="text-sm text-slate-300">حداکثر</span>
+            <input id="maxPrice" type="number" class="bg-transparent flex-1 outline-none text-sm" placeholder="مثلاً 5,000,000">
+            <span class="text-xs text-slate-400">تومان</span>
+          </div>
+          <button id="applyPrice" class="grad-btn rounded-xl px-4 py-2 font-semibold shadow-soft ring-focus">اعمال محدوده</button>
+        </div>
+        <div class="text-sm text-slate-300"><span id="visibleCount">0</span> محصول</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بدنه -->
+  <main class="max-w-7xl mx-auto px-4 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- فیلترها -->
+    <aside id="filtersPanel" class="lg:col-span-3 glass rounded-3xl p-4 md:p-6 h-max shadow-soft">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold">فیلترها</h3>
+        <button id="resetFilters" class="text-sm text-rose-300 hover:text-rose-200">پاک‌سازی</button>
+      </div>
+      <div class="mt-4 space-y-5">
+        <div>
+          <div class="text-sm text-slate-300 mb-2">نوع سنگ</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="عقیق" name="type"> عقیق</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="شجر" name="type"> شجر</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="سلیمانی" name="type"> سلیمانی</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="لاجورد" name="type"> لاجورد</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="یشم" name="type"> یشم</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="فیروزه" name="type"> فیروزه</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="کلکسیونی" name="type"> کلکسیونی</label>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm text-slate-300 mb-2">رنگ غالب</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="قرمز" name="color"> قرمز</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="قهوه‌ای" name="color"> قهوه‌ای</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="سبز" name="color"> سبز</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="آبی" name="color"> آبی</label>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm text-slate-300 mb-2">منشاء</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="خراسانی" name="origin"> خراسانی</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="یمنی" name="origin"> یمنی</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="فردوس" name="origin"> فردوس</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="سه قلعه" name="origin"> سه قلعه</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="خور بیرجند" name="origin"> خور بیرجند</label>
+            <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="پنجشیر" name="origin"> پنجشیر</label>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm text-slate-300 mb-2">وزن (قیراط)</div>
+          <input id="weightMin" type="number" class="chip ring-focus rounded-xl px-3 py-2 w-full bg-white/5" placeholder="حداقل">
+          <div class="h-2"></div>
+          <input id="weightMax" type="number" class="chip ring-focus rounded-xl px-3 py-2 w-full bg-white/5" placeholder="حداکثر">
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="instock" name="stock"> فقط موجود</label>
+          <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-emerald-400" value="rare" name="special"> فقط کمیاب</label>
+        </div>
+        <button id="applyFilters" class="w-full grad-btn rounded-xl px-4 py-2 font-semibold shadow-soft ring-focus">اعمال فیلتر</button>
+      </div>
+    </aside>
+
+    <!-- گرید محصولات -->
+    <section id="productsGrid" class="lg:col-span-9 grid sm:grid-cols-2 xl:grid-cols-3 gap-6"></section>
+  </main>
+
+  <!-- پنل مدیریت (پیش‌فرض مخفی) -->
+  <section id="adminPanel" class="max-w-7xl mx-auto px-4 pb-14 hidden">
+    <div class="glass rounded-3xl p-5 md:p-6 shadow-soft">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <h3 class="text-xl font-extrabold">مدیریت ساده محصولات</h3>
+        <div class="text-sm text-slate-300">مالک: محمدرضا وفادوست • مسئول فروش: مریم ناگهانی</div>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex gap-2 flex-wrap">
+          <button data-tab="add" class="tab-btn grad-btn rounded-xl px-4 py-2 font-semibold">ثبت محصول</button>
+          <button data-tab="manage" class="tab-btn chip rounded-xl px-4 py-2">مدیریت فهرست</button>
+          <button id="exportJson" class="chip rounded-xl px-4 py-2">دریافت JSON</button>
+          <label class="chip rounded-xl px-4 py-2 cursor-pointer">
+            ورود JSON
+            <input id="importJson" type="file" accept="application/json" class="hidden">
+          </label>
+        </div>
+
+        <!-- تب ثبت -->
+        <div id="tab-add" class="mt-5 grid md:grid-cols-2 gap-4">
+          <div class="chip rounded-2xl p-4 space-y-3">
+            <div class="grid gap-2">
+              <label class="text-sm">نام محصول</label>
+              <input id="f_name" class="chip rounded-xl px-3 py-2 bg-white/5" placeholder="مثلاً: عقیق یمنی سرخ">
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="grid gap-2">
+                <label class="text-sm">نوع</label>
+                <select id="f_type" class="chip rounded-xl px-3 py-2 bg-white/5">
+                  <option>عقیق</option>
+                  <option>شجر</option>
+                  <option>سلیمانی</option>
+                  <option>لاجورد</option>
+                  <option>یشم</option>
+                  <option>فیروزه</option>
+                  <option>کلکسیونی</option>
+                </select>
+              </div>
+              <div class="grid gap-2">
+                <label class="text-sm">رنگ</label>
+                <select id="f_color" class="chip rounded-xl px-3 py-2 bg-white/5">
+                  <option>قرمز</option><option>قهوه‌ای</option><option>سبز</option><option>آبی</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="grid gap-2">
+                <label class="text-sm">منشاء</label>
+                <select id="f_origin" class="chip rounded-xl px-3 py-2 bg-white/5">
+                  <option>خراسانی</option><option>یمنی</option><option>فردوس</option><option>سه قلعه</option><option>خور بیرجند</option><option>پنجشیر</option>
+                </select>
+              </div>
+              <div class="grid gap-2">
+                <label class="text-sm">وزن (قیراط)</label>
+                <input id="f_weight" type="number" step="0.1" class="chip rounded-xl px-3 py-2 bg-white/5" placeholder="مثلاً 7.2">
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="grid gap-2">
+                <label class="text-sm">درجه</label>
+                <select id="f_grade" class="chip rounded-xl px-3 py-2 bg-white/5">
+                  <option>A</option><option>AA</option><option>AAA</option>
+                </select>
+              </div>
+              <div class="grid gap-2">
+                <label class="text-sm">قیمت (تومان)</label>
+                <input id="f_price" type="number" class="chip rounded-xl px-3 py-2 bg-white/5" placeholder="مثلاً 3200000">
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input id="f_rare" type="checkbox" class="accent-emerald-400"> کمیاب</label>
+              <label class="chip rounded-xl px-3 py-2 flex items-center gap-2 cursor-pointer"><input id="f_instock" type="checkbox" class="accent-emerald-400" checked> موجود</label>
+            </div>
+            <div class="grid gap-2">
+              <label class="text-sm">توضیح کوتاه</label>
+              <textarea id="f_desc" rows="3" class="chip rounded-xl px-3 py-2 bg-white/5" placeholder="چند جمله درباره محصول..."></textarea>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="grid gap-2">
+                <label class="text-sm">کد محصول</label>
+                <input id="f_id" class="chip rounded-xl px-3 py-2 bg-white/5" placeholder="مثلاً AG-300">
+              </div>
+              <div class="grid gap-2">
+                <label class="text-sm">تاریخ</label>
+                <input id="f_date" type="date" class="chip rounded-xl px-3 py-2 bg-white/5">
+              </div>
+            </div>
+            <button id="btnAdd" class="w-full grad-btn rounded-xl px-4 py-3 font-bold shadow-soft">ثبت محصول</button>
+            <p id="addMsg" class="text-emerald-300 text-sm hidden">محصول با موفقیت افزوده شد!</p>
+          </div>
+
+          <div class="rounded-2xl p-4 glass">
+            <div class="font-bold mb-2">پیش‌نمایش کارت</div>
+            <div id="previewCard" class="opacity-80 text-sm text-slate-300">با پر کردن فرم، پیش‌نمایش اینجا ظاهر می‌شود.</div>
+          </div>
+        </div>
+
+        <!-- تب مدیریت -->
+        <div id="tab-manage" class="mt-6 hidden">
+          <div id="manageList" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- سبد خرید -->
+  <div id="cartDrawer" class="fixed inset-y-0 left-0 w-full max-w-md translate-x-[-110%] transition-transform duration-300 z-[60]">
+    <div class="h-full glass rounded-none lg:rounded-r-2xl p-4 md:p-5 shadow-soft overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">سبد خرید (دمو)</h3>
+        <button id="closeCart" class="chip px-3 py-2 rounded-xl text-sm hover:bg-white/10">بستن</button>
+      </div>
+      <p class="text-xs text-slate-400 mt-1">این یک نمونه نمایشی است؛ پرداخت واقعی فعال نیست.</p>
+      <div id="cartItems" class="mt-4 space-y-3"></div>
+      <div class="mt-4 border-t border-white/10 pt-4 space-y-2">
+        <div class="flex items-center justify-between"><span class="text-sm text-slate-300">جمع جزء</span><span id="subtotal" class="font-semibold">۰ تومان</span></div>
+        <div class="flex items-center justify-between"><span class="text-sm text-slate-300">تخفیف</span><span id="discount" class="text-emerald-300">۰ تومان</span></div>
+        <div class="flex items-center justify-between text-lg font-extrabold"><span>مبلغ قابل پرداخت</span><span id="payable">۰ تومان</span></div>
+        <div class="flex items-center gap-2 pt-2">
+          <input id="coupon" placeholder="کد تخفیف (مثلاً: NEGIN10)" class="chip rounded-xl px-3 py-2 flex-1 bg-white/5">
+          <button id="applyCoupon" class="chip hover:bg-white/10 rounded-xl px-3 py-2">اعمال</button>
+        </div>
+        <button id="checkoutBtn" class="w-full grad-btn rounded-xl px-4 py-3 font-bold shadow-soft">ادامه به تسویه (دمو)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال راهنما -->
+  <div id="guideModal" class="fixed inset-0 z-[70] hidden">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative max-w-3xl mx-auto mt-12 px-4">
+      <div class="glass rounded-3xl p-5 md:p-6 shadow-soft">
+        <div class="flex items-start justify-between">
+          <h3 class="text-xl font-bold">راهنمای سریع</h3>
+          <button id="closeGuide" class="chip px-3 py-2 rounded-xl hover:bg-white/10">بستن</button>
+        </div>
+        <div class="mt-3 text-slate-300 leading-7 text-sm space-y-3">
+          <p>برای نمایش بخش مدیریت، دکمه "ورود به مدیریت" را بزنید. فرم را پر کنید و ثبت را بزنید؛ محصول فوراً به ویترین اضافه می‌شود.</p>
+          <p>در تب مدیریت می‌توانید محصول‌ها را ویرایش یا حذف کنید و خروجی JSON بگیرید.</p>
+          <p>همچنین می‌توانید از لینک "ثبت محصول جدید" در بخش ویترین استفاده کنید.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- پاورقی -->
+  <footer class="mt-8">
+    <div class="max-w-7xl mx-auto px-4 pb-10">
+      <div class="glass rounded-3xl p-6 grid md:grid-cols-3 gap-6">
+        <div>
+          <div class="brand-mark text-lg">نارگهر</div>
+          <p class="text-slate-300 text-sm mt-2">گالری اختصاصی برای دوست‌داران سنگ‌های اصیل. این نسخه نمایشی است و به‌سادگی قابل شخصی‌سازی است.</p>
+          <p class="text-slate-300 text-sm mt-3">مالک: <span class="font-semibold">محمدرضا وفادوست</span></p>
+          <p class="text-slate-300 text-sm mt-1">مسئول فروش: <span class="font-semibold">مریم ناگهانی</span></p>
+        </div>
+        <div class="text-sm">
+          <div class="font-semibold mb-2">دسته‌ها</div>
+          <ul class="space-y-1 text-slate-300">
+            <li><a href="#catalog" class="hover:text-white">عقیق</a></li>
+            <li><a href="#catalog" class="hover:text-white">شجر</a></li>
+            <li><a href="#catalog" class="hover:text-white">سلیمانی</a></li>
+            <li><a href="#catalog" class="hover:text-white">لاجورد</a></li>
+            <li><a href="#catalog" class="hover:text-white">یشم</a></li>
+            <li><a href="#catalog" class="hover:text-white">فیروزه</a></li>
+            <li><a href="#catalog" class="hover:text-white">کلکسیونی</a></li>
+          </ul>
+        </div>
+        <div class="text-sm">
+          <div class="font-semibold mb-2">توجه</div>
+          <div class="text-slate-300">پرداخت و پیام‌رسانی واقعی در این نسخه فعال نیست و صرفاً جهت نمایش است.</div>
+        </div>
+      </div>
+      <div class="text-center text-xs text-slate-500 mt-4">© نارگهر • نمونه نمایشی Canva Code</div>
+    </div>
+  </footer>
+
+  <script>
+    // اسپلش
+    window.addEventListener('load', ()=> setTimeout(()=> document.getElementById('splash')?.classList.add('hide'), 700));
+
+    // داده‌ها
+    const products = []; // شروع خالی؛ با فرم اضافه می‌شوند
+    const toman = n => n.toLocaleString('fa-IR') + ' تومان';
+
+    // وضعیت
+    let state = {
+      search:'',
+      filters:{ types:new Set(), colors:new Set(), origins:new Set(), instock:false, rare:false, wMin:null, wMax:null, pMin:null, pMax:null },
+      sort:'popular',
+      cart:[],
+      fav:new Set(),
+      adminUnlocked: false
+    };
+
+    const $ = s=>document.querySelector(s);
+    const $$ = s=>Array.from(document.querySelectorAll(s));
+
+    // کارت محصول
+    function productCard(p){
+      const badgeStock = p.instock ? '<span class="badge-instock px-2 py-0.5 rounded-full text-xs">موجود</span>' : '<span class="badge-out px-2 py-0.5 rounded-full text-xs">ناموجود</span>';
+      const badgeRare = p.rare ? '<span class="badge-rare px-2 py-0.5 rounded-full text-xs">کمیاب</span>' : '';
+      return `
+      <article class="card glass shadow-soft">
+        <div class="relative overflow-hidden">
+          <div class="aspect-[4/3] grid place-items-center" style="background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(245,158,11,.22));">
+            <svg class="card-img" viewBox="0 0 200 150" width="100%" height="100%">
+              <defs><linearGradient id="c${p.id}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${p.type==='عقیق' ? '#34D399' : '#60A5FA'}"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+              <g transform="translate(100,75)"><path d="M-60 -30 L0 -60 L55 -20 L60 20 L10 60 L-55 25 Z" fill="url(#c${p.id})" opacity=".95"/><circle cx="22" cy="-10" r="6" fill="#FDE68A"/></g>
+            </svg>
+          </div>
+          <div class="absolute top-3 right-3 flex items-center gap-2">${badgeStock}${badgeRare}</div>
+        </div>
+        <div class="p-4 flex-1 flex flex-col gap-2">
+          <h3 class="font-bold leading-6 line-clamp-2 min-h-[3rem]">${p.name}</h3>
+          <div class="text-sm text-slate-300 flex flex-wrap gap-2"><span>نوع: ${p.type}</span> • <span>رنگ: ${p.color}</span> • <span>وزن: ${p.weight} قیراط</span></div>
+          <div class="mt-auto flex items-center justify-between">
+            <div class="font-extrabold text-lg">${toman(p.price)}</div>
+            <div class="flex items-center gap-2">
+              <button data-view="${p.id}" class="chip rounded-xl px-3 py-2 hover:bg-white/10">جزئیات</button>
+              <button data-add="${p.id}" ${p.instock ? '' : 'disabled'} class="grad-btn rounded-xl px-3 py-2 font-semibold disabled:opacity-50">افزودن</button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    // فیلتر و مرتب‌سازی
+    function applyFilters(list){
+      const s = state;
+      return list.filter(p=>{
+        if(s.search){
+          const k = (p.name+' '+p.type+' '+p.color+' '+p.origin+' '+p.desc).toLowerCase();
+          if(!k.includes(s.search.toLowerCase())) return false;
+        }
+        if(s.filters.types.size && !s.filters.types.has(p.type)) return false;
+        if(s.filters.colors.size && !s.filters.colors.has(p.color)) return false;
+        if(s.filters.origins.size && !s.filters.origins.has(p.origin)) return false;
+        if(s.filters.instock && !p.instock) return false;
+        if(s.filters.rare && !p.rare) return false;
+        if(s.filters.wMin!=null && p.weight < s.filters.wMin) return false;
+        if(s.filters.wMax!=null && p.weight > s.filters.wMax) return false;
+        if(s.filters.pMin!=null && p.price < s.filters.pMin) return false;
+        if(s.filters.pMax!=null && p.price > s.filters.pMax) return false;
+        return true;
+      });
+    }
+    function applySort(list){
+      const s = state.sort; const cp = [...list];
+      switch(s){
+        case 'new': cp.sort((a,b)=> new Date(b.date)-new Date(a.date)); break;
+        case 'priceAsc': cp.sort((a,b)=>a.price-b.price); break;
+        case 'priceDesc': cp.sort((a,b)=>b.price-a.price); break;
+        case 'weightAsc': cp.sort((a,b)=>a.weight-b.weight); break;
+        case 'weightDesc': cp.sort((a,b)=>b.weight-a.weight); break;
+        default: cp.sort((a,b)=> (b.popular||0)-(a.popular||0));
+      }
+      return cp;
+    }
+
+    // رندر
+    function renderProducts(){
+      const filtered = applyFilters(products);
+      const sorted = applySort(filtered);
+      const grid = $('#productsGrid');
+      const html = sorted.map(productCard).join('') || `
+        <div class="glass rounded-2xl p-6 col-span-full text-center text-slate-300">
+          هنوز محصولی ثبت نشده است. برای دسترسی به بخش مدیریت، دکمه <strong>"ورود به مدیریت"</strong> را بزنید.
+        </div>`;
+      if(grid.dataset.hash !== String(html.length)){
+        grid.innerHTML = html;
+        grid.dataset.hash = String(html.length);
+      }
+      $('#visibleCount').textContent = sorted.length.toString();
+      renderManage(); // همزمان لیست مدیریت را تازه می‌کنیم
+    }
+
+    // جستجو و فیلترها
+    $('#searchInput')?.addEventListener('input', (e)=>{ state.search = e.target.value.trim(); renderProducts(); });
+    $('#clearSearch')?.addEventListener('click', ()=>{ state.search = ''; $('#searchInput').value = ''; renderProducts(); });
+
+    $$('#catalog [data-filter]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const [k,v] = btn.getAttribute('data-filter').split(':');
+        if(k==='type'){ state.filters.types.has(v) ? state.filters.types.delete(v) : state.filters.types.add(v); }
+        if(k==='rare') state.filters.rare = (v==='true');
+        if(k==='instock') state.filters.instock = (v==='true');
+        renderProducts();
+      });
+    });
+    $('#resetQuick').addEventListener('click', ()=>{ state.filters.types.clear(); state.filters.rare=false; state.filters.instock=false; renderProducts(); });
+
+    $('#applyFilters').addEventListener('click', ()=>{
+      const types = $$('input[name="type"]:checked').map(i=>i.value);
+      const colors = $$('input[name="color"]:checked').map(i=>i.value);
+      const origins = $$('input[name="origin"]:checked').map(i=>i.value);
+      state.filters.types = new Set(types);
+      state.filters.colors = new Set(colors);
+      state.filters.origins = new Set(origins);
+      state.filters.instock = $$('input[name="stock"]:checked').some(i=>i.value==='instock');
+      state.filters.rare = $$('input[name="special"]:checked').some(i=>i.value==='rare');
+      const wmin = parseFloat($('#weightMin').value), wmax = parseFloat($('#weightMax').value);
+      state.filters.wMin = isNaN(wmin) ? null : wmin;
+      state.filters.wMax = isNaN(wmax) ? null : wmax;
+      renderProducts();
+    });
+    $('#resetFilters').addEventListener('click', ()=>{
+      $$('input[type="checkbox"]').forEach(i=>i.checked=false);
+      $('#weightMin').value=''; $('#weightMax').value='';
+      state.filters.types.clear(); state.filters.colors.clear(); state.filters.origins.clear();
+      state.filters.instock=false; state.filters.rare=false; state.filters.wMin=null; state.filters.wMax=null; state.filters.pMin=null; state.filters.pMax=null;
+      renderProducts();
+    });
+
+    // محدوده قیمت
+    $('#applyPrice').addEventListener('click', ()=>{
+      const pmin = parseInt($('#minPrice').value), pmax = parseInt($('#maxPrice').value);
+      state.filters.pMin = isNaN(pmin) ? null : pmin;
+      state.filters.pMax = isNaN(pmax) ? null : pmax;
+      renderProducts();
+    });
+
+    $('#sortSelect').addEventListener('change', e=>{ state.sort = e.target.value; renderProducts(); });
+
+    // سبد خرید (دمو حداقلی)
+    function openCart(){ $('#cartDrawer').style.transform = 'translateX(0)'; }
+    function closeCart(){ $('#cartDrawer').style.transform = 'translateX(-110%)'; }
+    $('#cartBtn').addEventListener('click', openCart);
+    $('#closeCart').addEventListener('click', closeCart);
+    $('#applyCoupon').addEventListener('click', ()=> alert('این یک نمونه نمایشی است.'));
+    $('#checkoutBtn').addEventListener('click', ()=> alert('این یک تسویه نمایشی است.'));
+
+    // رویدادهای گرید
+    $('#productsGrid').addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const add = btn.getAttribute('data-add'), view = btn.getAttribute('data-view');
+      if(add){ alert('افزودن به سبد (دمو)'); }
+      if(view){ alert('جزئیات محصول: ' + view); }
+    });
+
+    // تب‌های پنل مدیریت
+    function activateTab(tab){
+      $('#tab-add').classList.toggle('hidden', tab!=='add');
+      $('#tab-manage').classList.toggle('hidden', tab!=='manage');
+      $$('.tab-btn').forEach(b=>{
+        const on = b.getAttribute('data-tab')===tab;
+        b.classList.toggle('grad-btn', on);
+        b.classList.toggle('chip', !on);
+      });
+    }
+    $$('.tab-btn').forEach(b=> b.addEventListener('click', ()=> activateTab(b.getAttribute('data-tab')) ));
+    activateTab('add');
+
+    // پیش‌نمایش
+    function updatePreview(){
+      const p = readForm(true);
+      if(!p) { $('#previewCard').innerHTML = 'با پر کردن فرم، پیش‌نمایش اینجا ظاهر می‌شود.'; return; }
+      $('#previewCard').innerHTML = productCard(p);
+    }
+    ['f_name','f_type','f_color','f_origin','f_weight','f_grade','f_price','f_desc','f_id','f_date','f_rare','f_instock']
+      .forEach(id=> $('#'+id).addEventListener(id==='f_rare'||id==='f_instock'?'change':'input', updatePreview));
+
+    // خواندن فرم
+    function readForm(allowEmpty=false){
+      const name = $('#f_name').value.trim();
+      const type = $('#f_type').value;
+      const color = $('#f_color').value;
+      const origin = $('#f_origin').value;
+      const weight = parseFloat($('#f_weight').value);
+      const grade = $('#f_grade').value;
+      const price = parseInt($('#f_price').value);
+      const rare = $('#f_rare').checked;
+      const instock = $('#f_instock').checked;
+      const desc = $('#f_desc').value.trim();
+      const id = $('#f_id').value.trim();
+      const date = $('#f_date').value || new Date().toISOString().slice(0,10);
+      if(!allowEmpty){
+        if(!name || !id || isNaN(weight) || isNaN(price)) return null;
+      } else {
+        if(!name && !id) return null;
+      }
+      return { id, name, type, color, origin, weight:isNaN(weight)?0:weight, grade, price:isNaN(price)?0:price, popular:0, date, rare, instock, desc };
+    }
+
+    // ثبت
+    $('#btnAdd').addEventListener('click', ()=>{
+      const p = readForm(false);
+      if(!p){ alert('لطفاً نام، کد، وزن و قیمت را کامل کنید.'); return; }
+      if(products.find(x=>x.id===p.id)){ alert('کد محصول تکراری است.'); return; }
+      products.push(p);
+      $('#addMsg').classList.remove('hidden');
+      setTimeout(()=> $('#addMsg').classList.add('hidden'), 1800);
+      clearForm();
+      renderProducts();
+      location.hash = '#catalog';
+    });
+
+    function clearForm(){
+      $('#f_name').value=''; $('#f_type').value='عقیق'; $('#f_color').value='قرمز';
+      $('#f_origin').value='خراسانی'; $('#f_weight').value=''; $('#f_grade').value='A';
+      $('#f_price').value=''; $('#f_rare').checked=false; $('#f_instock').checked=true;
+      $('#f_desc').value=''; $('#f_id').value=''; $('#f_date').value='';
+      updatePreview();
+    }
+
+    // مدیریت فهرست
+    function renderManage(){
+      const wrap = $('#manageList');
+      if(!wrap) return;
+      if(products.length===0){ wrap.innerHTML = '<div class="chip rounded-2xl p-4 text-center text-slate-300 col-span-full">هنوز محصولی ثبت نشده است.</div>'; return; }
+      wrap.innerHTML = products.map(p=>`
+        <div class="glass rounded-2xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold truncate">${p.name}</div>
+            <span class="text-xs chip px-2 py-1 rounded-lg">${p.id}</span>
+          </div>
+          <div class="text-xs text-slate-300">نوع: ${p.type} • رنگ: ${p.color} • منشاء: ${p.origin}</div>
+          <div class="text-xs text-slate-300">وزن: ${p.weight} قیراط • درجه: ${p.grade} • قیمت: ${toman(p.price)}</div>
+          <div class="flex items-center gap-2 pt-1">
+            <button class="chip px-3 py-1.5 rounded-lg hover:bg-white/10" data-edit="${p.id}">ویرایش</button>
+            <button class="chip px-3 py-1.5 rounded-lg hover:bg-white/10" data-delete="${p.id}">حذف</button>
+            <label class="text-xs flex items-center gap-1 ml-auto">
+              <input type="checkbox" ${p.instock?'checked':''} data-toggle-stock="${p.id}" class="accent-emerald-400"> موجود
+            </label>
+            <label class="text-xs flex items-center gap-1">
+              <input type="checkbox" ${p.rare?'checked':''} data-toggle-rare="${p.id}" class="accent-emerald-400"> کمیاب
+            </label>
+          </div>
+        </div>
+      `).join('');
+      // رویدادها
+      wrap.querySelectorAll('[data-delete]').forEach(b=> b.addEventListener('click', ()=>{
+        const id = b.getAttribute('data-delete');
+        if(confirm('حذف این محصول؟')){ const i = products.findIndex(x=>x.id===id); if(i>-1){ products.splice(i,1); renderProducts(); } }
+      }));
+      wrap.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=>{
+        const id = b.getAttribute('data-edit'); const p = products.find(x=>x.id===id); if(!p) return;
+        $('#f_name').value=p.name; $('#f_type').value=p.type; $('#f_color').value=p.color;
+        $('#f_origin').value=p.origin; $('#f_weight').value=p.weight; $('#f_grade').value=p.grade;
+        $('#f_price').value=p.price; $('#f_rare').checked=p.rare; $('#f_instock').checked=p.instock;
+        $('#f_desc').value=p.desc; $('#f_id').value=p.id; $('#f_date').value=p.date||'';
+        activateTab('add'); updatePreview(); window.scrollTo({top: $('#adminPanel').offsetTop-20, behavior:'smooth'});
+      }));
+      wrap.querySelectorAll('[data-toggle-stock]').forEach(ch=> ch.addEventListener('change', ()=>{
+        const id = ch.getAttribute('data-toggle-stock'); const p = products.find(x=>x.id===id); if(!p) return; p.instock = ch.checked; renderProducts();
+      }));
+      wrap.querySelectorAll('[data-toggle-rare]').forEach(ch=> ch.addEventListener('change', ()=>{
+        const id = ch.getAttribute('data-toggle-rare'); const p = products.find(x=>x.id===id); if(!p) return; p.rare = ch.checked; renderProducts();
+      }));
+    }
+
+    // خروجی/ورود JSON
+    $('#exportJson').addEventListener('click', ()=>{
+      const data = JSON.stringify(products, null, 2);
+      const blob = new Blob([data], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'products.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+    $('#importJson').addEventListener('change', async (e)=>{
+      const file = e.target.files?.[0]; if(!file) return;
+      const text = await file.text();
+      try{
+        const arr = JSON.parse(text);
+        if(Array.isArray(arr)){
+          arr.forEach(item=>{
+            if(!item || !item.id) return;
+            const i = products.findIndex(x=>x.id===item.id);
+            if(i>-1) products[i]=item; else products.push(item);
+          });
+          renderProducts();
+          alert('ورود JSON انجام شد.');
+        } else { alert('پرونده معتبر نیست.'); }
+      } catch{ alert('خواندن JSON ناموفق بود.'); }
+      e.target.value = '';
+    });
+
+    // سیستم ورود به مدیریت
+    const adminPanel = document.getElementById('adminPanel');
+    const adminBtn = document.getElementById('adminLoginBtn');
+
+    // تابع نمایش پنل مدیریت
+    function showAdminPanel() {
+      adminPanel.classList.remove('hidden');
+      adminBtn.textContent = 'پنل مدیریت';
+      adminBtn.classList.remove('chip');
+      adminBtn.classList.add('grad-btn');
+      state.adminUnlocked = true;
+      
+      // اسکرول به پنل
+      setTimeout(() => {
+        adminPanel.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }, 100);
+    }
+
+    // کلیک روی دکمه ورود
+    adminBtn.addEventListener('click', function(){
+      if(state.adminUnlocked){
+        // اگر باز است، اسکرول کن
+        adminPanel.scrollIntoView({behavior: 'smooth', block: 'start'});
+        return;
+      }
+      
+      // نمایش مستقیم پنل مدیریت
+      showAdminPanel();
+    });
+
+    // لینک "ثبت محصول جدید"
+    document.querySelectorAll('a[href="#adminPanel"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        if(!state.adminUnlocked){
+          showAdminPanel();
+        } else {
+          adminPanel.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+      });
+    });
+
+    // راهنما
+    document.getElementById('openGuide')?.addEventListener('click', ()=> document.getElementById('guideModal').classList.remove('hidden'));
+    document.getElementById('closeGuide')?.addEventListener('click', ()=> document.getElementById('guideModal').classList.add('hidden'));
+
+    // شروع
+    renderProducts();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9748f5d034fad3b4',t:'MTc1NjEwMjU4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
